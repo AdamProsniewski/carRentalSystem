@@ -37,7 +37,7 @@ describe("ReservationService", () => {
       expect(service.getAvailableCount(start, end, CarType.van)).toBe(0);
     });
 
-    test("should subtract overlapping reservations", () => {
+    test("should subtract reservations", () => {
       const start = new Date("2026-10-01");
       const end = new Date("2026-10-03");
 
@@ -142,7 +142,7 @@ describe("ReservationService", () => {
       expect(repo.reservations[0].carType).toBe(CarType.sedan);
     });
 
-    test("should return null when no cars available", () => {
+    test("should throw error when no cars available", () => {
       const start = new Date("2026-10-01");
 
       // Reserve all sedans
@@ -213,7 +213,7 @@ describe("ReservationService", () => {
   });
 
   describe("check integration scenario", () => {
-    test("should handle complex reservation and cancellation flow", () => {
+    test("should handle reservation and cancellation flow", () => {
       const start1 = new Date("2026-10-01");
       const start2 = new Date("2026-10-03");
 
