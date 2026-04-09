@@ -25,6 +25,15 @@ export class ReservationRepository {
     endDate: Date,
     carType?: CarType,
   ): Reservation[] {
+    if (!(startDate instanceof Date) || isNaN(startDate.getTime())) {
+      throw new Error("startDate must be a valid Date");
+    }
+    if (!(endDate instanceof Date) || isNaN(endDate.getTime())) {
+      throw new Error("endDate must be a valid Date");
+    }
+    if (startDate >= endDate) {
+      throw new Error("startDate must be before endDate");
+    }
     return this._reservations.filter(
       (r) =>
         r.startDate < endDate &&

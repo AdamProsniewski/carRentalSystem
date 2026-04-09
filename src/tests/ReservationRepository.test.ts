@@ -114,4 +114,22 @@ describe("ReservationRepository", () => {
     expect(results).toHaveLength(1);
     expect(results[0]).toBe(res1);
   });
+
+  test("should throw error for invalid startDate", () => {
+    expect(() => {
+      repo.findByDateRange(new Date("invalid"), new Date("2026-10-02"));
+    }).toThrow("startDate must be a valid Date");
+  });
+
+  test("should throw error for invalid endDate", () => {
+    expect(() => {
+      repo.findByDateRange(new Date("2026-10-01"), new Date("invalid"));
+    }).toThrow("endDate must be a valid Date");
+  });
+
+  test("should throw error when startDate is not before endDate", () => {
+    expect(() => {
+      repo.findByDateRange(new Date("2026-10-02"), new Date("2026-10-01"));
+    }).toThrow("startDate must be before endDate");
+  });
 });
